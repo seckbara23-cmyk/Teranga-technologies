@@ -65,7 +65,9 @@ The owner confirmed permission to name and display XP Client Academy. On the Wor
 
 ## 3. Public email address
 
-**Recommendation: keep `seckbara23@gmail.com` until a domain mailbox is proven to work.** A `contact@teranga-tech.com` address would look more professional, but today the domain **cannot receive mail**:
+> **Superseded on 2026-12-17** by the owner's decision in TERANGA-CONTACT-HOTFIX-01: the site publishes `contact@teranga-tech.com`, forwarded to a private inbox (docs/TERANGA-CONTACT-HOTFIX-01.md). The text below is the October 2026 analysis.
+
+**Recommendation: keep the owner's Gmail address until a domain mailbox is proven to work.** A `contact@teranga-tech.com` address would look more professional, but today the domain **cannot receive mail**:
 
 | Check (2026-10-23) | Result |
 |---|---|

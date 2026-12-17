@@ -27,8 +27,8 @@ These decisions don't approve anything else in this register. Every other "Owner
 |---|---|---|
 | Name "Teranga Technologies" (everywhere, structured data) | In use since TERANGA-01; credited as "Teranga Technologies" on xpclient-academy.com and "Teranga Tech" on radiora.vercel.app. No registration number or legal form is published | Owner-provided. **Owner decision:** confirm the registered legal name before adding any legal details |
 | Office "Ngor Almadies, Dakar, Senegal" (footer, About, Privacy) | Owner-provided since TERANGA-01; not independently verified | Owner-provided. Structured data states only Dakar, SN (no street address). **Owner decision (open):** confirm it is current and should stay public |
-| Phone / WhatsApp +221 70 715 70 70 (footer, contact) | Owner-provided; the `wa.me` link resolves | Owner-provided |
-| Email seckbara23@gmail.com (footer, contact, privacy) | Receives the lead notifications (TERANGA-03 onward) | In use. **Open:** domain mailbox not available (brand credibility §3) |
+| Phone / WhatsApp | Removed from the site on 2026-12-17 by owner decision (TERANGA-CONTACT-HOTFIX-01) | Not published |
+| Email contact@teranga-tech.com (footer, contact, about, privacy, structured data, form fallback) | Owner decision 2026-12-17; forwards to the owner's private inbox, which is not published | **Open until verified:** the address must receive mail before it is live (docs/TERANGA-CONTACT-HOTFIX-01.md, EMAIL-03) |
 | "Designed and engineered in Dakar, Senegal" (footer) | Owner-provided | Owner-provided |
 | Dakar on UTC+0 all year (About, FAQ, audience card) | Senegal uses GMT with no daylight saving | Verified (public fact) |
 | French and English delivery | Site and all documents are bilingual; owner-provided for client work | Owner-provided |

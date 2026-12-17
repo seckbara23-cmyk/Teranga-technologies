@@ -14,18 +14,20 @@ Visitor ── "Discuss your project" / service CTA ──► form on /contact (
    │
    ├─ POST /api/contact (Vercel function) ── validate ── rate limit ── Resend API ──► LEAD_NOTIFICATION_EMAIL
    │       From:     Teranga Technologies <notifications@teranga-tech.com>   (RESEND_FROM_EMAIL)
-   │       To:       seckbara23@gmail.com                                    (LEAD_NOTIFICATION_EMAIL)
+   │       To:       the owner's private inbox (set in Vercel, never published) (LEAD_NOTIFICATION_EMAIL)
    │       Reply-To: the prospect, so "Reply" answers them directly
    │       Subject:  New Teranga Technologies Inquiry — <service> — <company or name> · TT-YYYYMMDD-XXXX
    │
    └─ if sending fails (Resend not configured, domain not verified, provider down, rate limit, network):
-          the page says so, keeps the text, and offers email and WhatsApp links
-          that open with the request already filled in.
+          the page says so, keeps the text, and offers an email link to
+          contact@teranga-tech.com that opens with the request already filled in.
 
-Direct channels on the page: WhatsApp +221 70 715 7070, seckbara23@gmail.com, phone.
+Direct channel on the page: contact@teranga-tech.com (since 2026-12-17, TERANGA-CONTACT-HOTFIX-01:
+no phone number or WhatsApp link is published). Mail to that address is forwarded to the owner's
+private inbox: docs/TERANGA-CONTACT-HOTFIX-01.md.
 ```
 
-**Where inquiries arrive:** the Gmail inbox `seckbara23@gmail.com`, from `notifications@teranga-tech.com`. Nothing is stored on the website; the inbox is the record (plus the tracker in §6).
+**Where inquiries arrive:** the owner's private Gmail inbox (the value of `LEAD_NOTIFICATION_EMAIL` in Vercel), from `notifications@teranga-tech.com`. Nothing is stored on the website; the inbox is the record (plus the tracker in §6).
 
 **How to reply:** press Reply. The reply goes to the prospect's address (Reply-To), not to `notifications@`, which cannot receive mail. Reply from the address you want the client to keep using.
 
@@ -84,7 +86,7 @@ Fields the prospect did not fill in are left out, never invented. The form does 
 6. **Vercel:** Settings → Environment Variables → add `RESEND_API_KEY` for **Production and Preview**, type **Sensitive** (Preview is done; Production remains, at release time). Never put the key in the code, in a public/client-side variable, in chat or in email. Do **not** set `RESEND_BASE_URL` (test-only).
 7. **Redeploy the preview** of the TERANGA-03 pull request (environment changes apply only to new deployments).
 8. **Delivery test:** open the preview link, submit the form with the message `TERANGA-03 delivery test`, then confirm (a) the confirmation with its reference on the page, (b) the email in Gmail (check Spam) from `notifications@teranga-tech.com` with Reply-To set to the address you typed, (c) Resend → Emails shows it as **Delivered**, (d) Vercel → Logs shows `Lead accepted by Resend` with the same `ref`.
-9. **Recommended (optional) DMARC record**, once SPF and DKIM pass: TXT `_dmarc` = `v=DMARC1; p=none; rua=mailto:seckbara23@gmail.com`. It only asks receivers for reports; tighten the policy later.
+9. **Recommended (optional) DMARC record**, once SPF and DKIM pass: TXT `_dmarc` = `v=DMARC1; p=none; rua=mailto:contact@teranga-tech.com` (once that address receives mail: docs/TERANGA-CONTACT-HOTFIX-01.md). It only asks receivers for reports; tighten the policy later.
 
 ### Changing the recipient later (business mailbox)
 
