@@ -116,7 +116,12 @@ test('the privacy page describes what is actually collected, stored and processe
   for (const lang of config.LANGS) {
     const p = pages.find((q) => q.lang === lang && q.page === 'privacy');
     const t = textOf(p.html);
-    for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'Vercel', 'Resend', 'Google', config.CONTACT.email]) assert.ok(t.includes(k), `${p.file}: ${k}`);
+    for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'Vercel', 'Resend', 'Google', 'ImprovMX', config.CONTACT.email]) assert.ok(t.includes(k), `${p.file}: ${k}`);
+    // Who handles what: the form goes through Resend only; ImprovMX forwards mail written to the public address.
+    const who = (lang === 'fr' ? fr : en).pages.privacy.sections.find((s) => s.id === 'processors').paragraphs.join(' ');
+    assert.match(who, lang === 'fr'
+      ? /Resend envoie la notification de votre demande[^.]*\. Si vous écrivez plutôt à contact@teranga-tech\.com, ImprovMX, notre prestataire de transfert d’e-mails,/
+      : /Resend sends the notification of your request[^.]*\. If you write to contact@teranga-tech\.com instead, ImprovMX, our email forwarding provider,/, `${p.file}: forwarding provider disclosed`);
     assert.match(t, lang === 'fr' ? /Aucun cookie/ : /No cookies/);
     assert.match(t, lang === 'fr' ? /12\smois/ : /12 months/); // \s: French typography uses a non-breaking space
     // The analytics section is published exactly when the analytics script is.

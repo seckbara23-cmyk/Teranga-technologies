@@ -90,7 +90,7 @@ Fields the prospect did not fill in are left out, never invented. The form does 
 
 ### Changing the recipient later (business mailbox)
 
-When a mailbox such as `contact@teranga-tech.com` exists (it needs MX records from a mail provider; they live alongside Resend's `send` records without conflict):
+**Owner decision, 2026-12-17: form notifications stay independent of the `contact@` forwarder.** Do not set `LEAD_NOTIFICATION_EMAIL` to `contact@teranga-tech.com` while that address is only forwarded by ImprovMX: a forwarding outage would then also stop the leads. To change to another real mailbox:
 1. Vercel → Environment Variables → edit `LEAD_NOTIFICATION_EMAIL` (Production and Preview). Up to five addresses, comma-separated, are accepted (for example the business mailbox plus a backup).
 2. Redeploy, then send a labelled test.
 3. If the public address should change too, update `CONTACT` in `site/config.mjs` and the privacy text in `site/content/*.mjs`, the fallback links in `main.js`, then run `npm run generate` (cache keys update automatically).
