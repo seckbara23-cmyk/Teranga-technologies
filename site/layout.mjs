@@ -5,14 +5,14 @@ import { SITE_URL, CONTACT, ANALYTICS, SEARCH_VERIFICATION } from './config.mjs'
 import { globalHeader, globalFooter } from './components.mjs';
 
 // Structured data (docs/TERANGA-05B-seo-implementation.md): only facts that are visible on the site.
-// No address beyond the city (the office line is a neighbourhood, not a street), no ratings,
-// reviews, founders or social profiles until they are verified (docs/TERANGA-05B-proof-register.md).
+// No address beyond the city (the office line is a neighbourhood, not a street), no telephone
+// (the site publishes none), no ratings, reviews, founders or social profiles until they are
+// verified (docs/TERANGA-05B-proof-register.md).
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 const PAGE_TYPES = { about: 'AboutPage', contact: 'ContactPage' };
 
 function structuredData(ctx, { title, description, canonical, schema = [] }) {
-  const telephone = CONTACT.phoneHref.replace(/^tel:/, '');
   const graph = [
     {
       '@type': 'Organization',
@@ -23,10 +23,9 @@ function structuredData(ctx, { title, description, canonical, schema = [] }) {
       image: `${SITE_URL}/assets/brand/og-image.png`,
       description: ctx.c.pages.home.description,
       email: CONTACT.email,
-      telephone,
       address: { '@type': 'PostalAddress', addressLocality: 'Dakar', addressCountry: 'SN' },
       knowsLanguage: ['fr', 'en'],
-      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: CONTACT.email, telephone, availableLanguage: ['French', 'English'] },
+      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: CONTACT.email, availableLanguage: ['French', 'English'] },
     },
     { '@type': 'WebSite', '@id': WEBSITE_ID, url: `${SITE_URL}/`, name: 'Teranga Technologies', inLanguage: ['en', 'fr'], publisher: { '@id': ORG_ID } },
     {

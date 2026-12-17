@@ -17,6 +17,9 @@
   var NB = ' '; // non-breaking space for French punctuation
   var lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
   var page = document.body.getAttribute('data-page') || '';
+  // The company's public address, same as CONTACT.email in site/config.mjs (tests/site.test.js
+  // checks they match). It is the only contact channel this file may contain.
+  var CONTACT_EMAIL = 'contact@teranga-tech.com';
 
   // Messages created at runtime. Everything else is already in the page's language.
   var MESSAGES = {
@@ -32,7 +35,7 @@
       vService: 'Choose the service closest to your need.',
       vMessage: 'Tell us in a few words what you want to achieve (at least 10 characters).',
       vCheck:   'Please check the highlighted field, then send again.',
-      error:   'We couldn’t send your request, but your message is not lost. Send it to <a href="mailto:seckbara23@gmail.com" data-fallback="email">seckbara23@gmail.com</a> or on <a href="https://wa.me/221707157070" target="_blank" rel="noopener noreferrer" data-fallback="whatsapp">WhatsApp</a>: both open with your message already filled in.'
+      error:   'We couldn’t send your request, but your message is not lost. Send it to <a href="mailto:' + CONTACT_EMAIL + '" data-fallback="email">' + CONTACT_EMAIL + '</a>: the link opens an email with your message already filled in.'
     },
     fr: {
       menuOpen:  'Ouvrir le menu',
@@ -46,7 +49,7 @@
       vService: 'Choisissez le service le plus proche de votre besoin.',
       vMessage: 'Décrivez en quelques mots ce que vous voulez obtenir (10' + NB + 'caractères minimum).',
       vCheck:   'Vérifiez le champ signalé, puis envoyez à nouveau.',
-      error:   'Votre demande n’a pas pu être envoyée, mais votre message n’est pas perdu. Envoyez-le à <a href="mailto:seckbara23@gmail.com" data-fallback="email">seckbara23@gmail.com</a> ou sur <a href="https://wa.me/221707157070" target="_blank" rel="noopener noreferrer" data-fallback="whatsapp">WhatsApp</a>' + NB + ': les deux s’ouvrent avec votre message déjà rempli.'
+      error:   'Votre demande n’a pas pu être envoyée, mais votre message n’est pas perdu. Envoyez-le à <a href="mailto:' + CONTACT_EMAIL + '" data-fallback="email">' + CONTACT_EMAIL + '</a>' + NB + ': le lien ouvre un e-mail avec votre message déjà rempli.'
     }
   };
   var M = MESSAGES[lang];
@@ -85,7 +88,6 @@
     contact_form_validation_error: { fields: FIELD_LIST },
     lead_submit_success:           { service: SERVICE },
     lead_submit_failure:           { reason: /^(network|timeout|rate_limited|rejected|server)$/, service: SERVICE },
-    whatsapp_click:                { location: SLUG },
     email_click:                   { location: SLUG }
   };
   var DEDUPE_MS = 1000;
@@ -344,7 +346,7 @@
     document.querySelectorAll('[data-reveal]').forEach(function (el) { sort.observe(el); });
   }
 
-  // ── Click events: discovery CTAs, case studies, WhatsApp and email ─
+  // ── Click events: discovery CTAs, case studies and email ───
   // data-cta names where a link sits (header, hero, svc-saas, footer …); the channel comes from the href.
   function initClicks() {
     var contactPath = lang === 'fr' ? '/fr/contact' : '/contact';
@@ -353,8 +355,7 @@
       if (!a) return;
       var href = a.getAttribute('href') || '';
       var where = a.hasAttribute('data-fallback') ? 'form-fallback' : (a.getAttribute('data-cta') || 'inline');
-      if (href.indexOf('https://wa.me/') === 0) emit('whatsapp_click', { location: where });
-      else if (href.indexOf('mailto:') === 0) emit('email_click', { location: where });
+      if (href.indexOf('mailto:') === 0) emit('email_click', { location: where });
       else if (a.hasAttribute('data-case')) {
         emit('case_study_click', { project: a.getAttribute('data-case'), action: a.target === '_blank' ? 'visit' : 'open' });
       } else if (a.hasAttribute('data-cta') && a.pathname === contactPath) {
@@ -482,8 +483,8 @@
       return opt && opt.value ? opt.text : '';
     }
 
-    // If sending fails, the email and WhatsApp links open with the visitor's request filled in,
-    // so nothing has to be typed again.
+    // If sending fails, the email link opens with the visitor's request filled in, so nothing
+    // has to be typed again.
     function prefillFallback() {
       var company = fields.company.value.trim();
       var summary = [
@@ -493,13 +494,11 @@
       ].join('\n');
       var message = fields.message.value.trim();
       var mail = feedback.querySelector('a[data-fallback="email"]');
-      var wa   = feedback.querySelector('a[data-fallback="whatsapp"]');
       if (mail) {
-        mail.href = 'mailto:seckbara23@gmail.com?subject=' +
+        mail.href = 'mailto:' + CONTACT_EMAIL + '?subject=' +
           encodeURIComponent(M.formTitle + ' — ' + optionText(fields.service)) +
           '&body=' + encodeURIComponent(summary + message.slice(0, 1200));
       }
-      if (wa) wa.href = 'https://wa.me/221707157070?text=' + encodeURIComponent(summary + message.slice(0, 600));
     }
 
     // Shown only after /api/contact has answered 2xx, i.e. the notification was accepted for delivery.
@@ -587,7 +586,7 @@
           showConfirmation(ref, email);
         }, function (err) {
           // A field the server refused (e.g. an address it considers invalid) is shown on that field,
-          // so the visitor can correct it; anything else gets the email/WhatsApp fallback.
+          // so the visitor can correct it; anything else gets the email fallback.
           var field = status === 400 && err && err.body && FIELD_MESSAGES[err.body.field] ? err.body.field : '';
           if (field) {
             setError(field, M[FIELD_MESSAGES[field]]);

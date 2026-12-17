@@ -35,11 +35,13 @@ export const LANGS = ['en', 'fr'];
 export const NAV_PAGES = ['home', 'services', 'ai-engineering', 'work', 'about', 'contact'];
 export const PAGES = [...NAV_PAGES, 'privacy'];
 
+// Public contact details: the only ones the site publishes (pages, structured data, privacy page,
+// form fallback in main.js). The corporate address forwards to a private inbox that is never
+// published; no personal address, phone number or WhatsApp link belongs here or anywhere on the site
+// (tests/site.test.js enforces it). The inbox that receives form notifications is server-side
+// configuration (LEAD_NOTIFICATION_EMAIL), not this file.
 export const CONTACT = {
-  email: 'seckbara23@gmail.com',
-  whatsapp: 'https://wa.me/221707157070',
-  phoneHref: 'tel:+221707157070',
-  phoneDisplay: ['+221', '70', '715', '7070'].join(String.fromCharCode(0xa0)), // non-breaking spaces
+  email: 'contact@teranga-tech.com',
 };
 
 export const PRODUCTS = {

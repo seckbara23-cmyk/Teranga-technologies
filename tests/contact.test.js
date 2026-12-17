@@ -251,7 +251,7 @@ test('an invalid sender or recipient configuration is refused before calling Res
     { RESEND_FROM_EMAIL: 'Teranga Technologies' },
     { RESEND_FROM_EMAIL: 'notifications@' },
     { RESEND_FROM_EMAIL: 'Teranga <notifications@teranga-tech.com>\r\nBcc: x@evil.test' },
-    { LEAD_NOTIFICATION_EMAIL: 'seckbara23' },
+    { LEAD_NOTIFICATION_EMAIL: 'owner-inbox' },
     { LEAD_NOTIFICATION_EMAIL: 'a@example.com, not-an-address' },
   ];
   for (const patch of bad) {
