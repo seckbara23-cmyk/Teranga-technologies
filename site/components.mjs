@@ -266,13 +266,11 @@ export function globalFooter(ctx) {
   </footer>`;
 }
 
-/** Direct contact channels (WhatsApp, email, phone, office). */
+/** Direct contact channels: the corporate email address and the office. */
 export function contactList(ctx, variant) {
   const c = ctx.c.common.contact;
   return html`<ul class="contact-list contact-list-${variant}">
-      <li><span class="contact-label">${c.whatsapp}</span><a href="${CONTACT.whatsapp}" target="_blank" rel="noopener noreferrer" data-cta="${variant}">${CONTACT.phoneDisplay}${newTab(ctx)}</a></li>
       <li><span class="contact-label">${c.email}</span><a href="mailto:${CONTACT.email}" data-cta="${variant}">${CONTACT.email}</a></li>
-      <li><span class="contact-label">${c.phone}</span><a href="${CONTACT.phoneHref}" data-cta="${variant}">${CONTACT.phoneDisplay}</a></li>
       <li><span class="contact-label">${c.office}</span><span>${c.address}</span></li>
     </ul>`;
 }

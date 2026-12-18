@@ -116,7 +116,12 @@ test('the privacy page describes what is actually collected, stored and processe
   for (const lang of config.LANGS) {
     const p = pages.find((q) => q.lang === lang && q.page === 'privacy');
     const t = textOf(p.html);
-    for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'Vercel', 'Resend', 'Google', 'seckbara23@gmail.com']) assert.ok(t.includes(k), `${p.file}: ${k}`);
+    for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'Vercel', 'Resend', 'Google', 'ImprovMX', config.CONTACT.email]) assert.ok(t.includes(k), `${p.file}: ${k}`);
+    // Who handles what: the form goes through Resend only; ImprovMX forwards mail written to the public address.
+    const who = (lang === 'fr' ? fr : en).pages.privacy.sections.find((s) => s.id === 'processors').paragraphs.join(' ');
+    assert.match(who, lang === 'fr'
+      ? /Resend envoie la notification de votre demande[^.]*\. Si vous écrivez plutôt à contact@teranga-tech\.com, ImprovMX, notre prestataire de transfert d’e-mails,/
+      : /Resend sends the notification of your request[^.]*\. If you write to contact@teranga-tech\.com instead, ImprovMX, our email forwarding provider,/, `${p.file}: forwarding provider disclosed`);
     assert.match(t, lang === 'fr' ? /Aucun cookie/ : /No cookies/);
     assert.match(t, lang === 'fr' ? /12\smois/ : /12 months/); // \s: French typography uses a non-breaking space
     // The analytics section is published exactly when the analytics script is.
@@ -224,8 +229,12 @@ test('structured data: one valid graph per indexable page, describing only what 
     assert.equal(byId.get(SITE)['@type'], 'WebSite', p.file);
     // Organization facts are the ones shown in the footer of every page.
     const text = textOf(p.html);
+    assert.equal(org.email, config.CONTACT.email, `${p.file}: corporate address`);
     assert.ok(text.includes(org.email), `${p.file}: email visible`);
-    assert.ok(p.html.includes(`href="tel:${org.telephone}"`), `${p.file}: phone visible`);
+    assert.ok(p.html.includes(`href="mailto:${org.email}"`), `${p.file}: email link`);
+    assert.equal(org.telephone, undefined, `${p.file}: no telephone is published`);
+    assert.deepEqual(Object.keys(org.contactPoint).sort(), ['@type', 'availableLanguage', 'contactType', 'email'], p.file);
+    assert.equal(org.contactPoint.email, config.CONTACT.email, p.file);
     assert.equal(org.address.addressLocality, 'Dakar');
     assert.equal(org.address.addressCountry, 'SN');
     assert.equal(org.address.streetAddress, undefined, 'no street address: the office line is a neighbourhood');
@@ -469,7 +478,7 @@ test('the event schema is the documented taxonomy and carries no personal data',
   const schema = Function(`var SERVICE = /x/, SLUG = /x/, FIELD_LIST = /x/; return (${block});`)();
   assert.deepEqual(Object.keys(schema).sort(), [
     'case_study_click', 'contact_form_start', 'contact_form_validation_error', 'email_click',
-    'lead_submit_failure', 'lead_submit_success', 'service_cta_click', 'whatsapp_click',
+    'lead_submit_failure', 'lead_submit_success', 'service_cta_click',
   ]);
   const props = new Set(Object.values(schema).flatMap((s) => Object.keys(s)));
   for (const pii of ['name', 'email', 'company', 'message', 'phone', 'ref', 'reference', 'ip', 'url', 'referrer', 'text', 'value']) assert.ok(!props.has(pii), pii);
@@ -556,10 +565,17 @@ test('a field the server refuses is shown on that field, not as a dead-end error
 test('form and menu messages exist in both languages with the same keys', async () => {
   const js = read('main.js');
   const block = /var MESSAGES = (\{[\s\S]*?\n {2}\});/.exec(js)[1];
-  const MESSAGES = Function(`var NB = '${NBSP}'; return (${block});`)();
+  const address = /var CONTACT_EMAIL = '([^']+)';/.exec(js)[1];
+  assert.equal(address, config.CONTACT.email, 'main.js uses the address from site/config.mjs');
+  const MESSAGES = Function(`var NB = '${NBSP}', CONTACT_EMAIL = '${address}'; return (${block});`)();
   assert.deepEqual(Object.keys(MESSAGES.fr).sort(), Object.keys(MESSAGES.en).sort());
   for (const k of Object.keys(MESSAGES.en)) assert.notEqual(MESSAGES.fr[k], MESSAGES.en[k], `${k} is not translated`);
-  for (const l of ['en', 'fr']) assert.match(MESSAGES[l].error, /data-fallback="email"[\s\S]*data-fallback="whatsapp"/);
+  // The fallback after a failed submission offers one channel: the corporate address, pre-filled.
+  for (const l of ['en', 'fr']) {
+    assert.deepEqual(all(MESSAGES[l].error, /<a\b([^>]*)>/g), [` href="mailto:${address}" data-fallback="email"`], l);
+    assert.ok(MESSAGES[l].error.includes(`>${address}</a>`), l);
+  }
+  assert.match(js, /mail\.href = 'mailto:' \+ CONTACT_EMAIL \+ '\?subject='/);
   // The messages follow the page language (no runtime switch can leave a stale language).
   assert.match(js, /var lang = document\.documentElement\.lang === 'fr' \? 'fr' : 'en';/);
 });
@@ -584,6 +600,52 @@ test('no Resend key, configuration or API address reaches browser code', () => {
   for (const [name, content] of [...pages.map((p) => [p.file, p.html]), ['main.js', read('main.js')], ['style.css', read('style.css')]]) {
     assert.doesNotMatch(content, /re_[A-Za-z0-9]{8,}|RESEND|LEAD_NOTIFICATION|api\.resend\.com|notifications@teranga-tech\.com/, name);
   }
+});
+
+// TERANGA-CONTACT-HOTFIX-01: the site publishes one contact address, the corporate one, and the
+// office. No personal mailbox, phone number or WhatsApp link may come back, in any language.
+test('only the corporate email address is published: no personal mailbox, phone number or WhatsApp link', () => {
+  assert.deepEqual(Object.keys(config.CONTACT), ['email']);
+  assert.equal(config.CONTACT.email, 'contact@teranga-tech.com');
+  for (const c of [en, fr]) assert.deepEqual(Object.keys(c.common.contact).sort(), ['address', 'email', 'office']);
+
+  const served = [
+    ...pages.map((p) => [p.file, p.html]),
+    ...['404.html', 'main.js', 'style.css', 'sitemap.xml', 'robots.txt', 'vercel.json', 'api/contact.js', 'api/_lib/contact.js', 'README.md', '.env.example'].map((f) => [f, read(f)]),
+  ];
+  for (const [name, content] of served) {
+    assert.doesNotMatch(content, /@(gmail|googlemail|yahoo|hotmail|outlook|live|icloud|proton|protonmail)\.[a-z]{2,}/i, `${name}: personal mailbox`);
+    assert.doesNotMatch(content, /wa\.me\/|api\.whatsapp\.com|whatsapp:\/\/|chat\.whatsapp\.com/i, `${name}: WhatsApp link`);
+    // A Senegalese number in international form, e.g. +221 NN NNN NNNN ("U+2212" in a font range is not one).
+    assert.equal(/href="tel:|'tel:|"telephone"|(?:\+|\b00)221[\s\u00a0.-]?\d{2}[\s\u00a0.-]?\d{3}/i.test(content), false, `${name}: phone number`);
+  }
+
+  for (const p of [...pages, { file: '404.html', html: read('404.html'), lang: 'en' }]) {
+    // Every email link goes to the corporate address.
+    const mailto = all(p.html, /href="mailto:([^"?]+)/g);
+    assert.ok(mailto.length >= 1, `${p.file}: the address is clickable`);
+    assert.deepEqual([...new Set(mailto)], [config.CONTACT.email], p.file);
+    // Each contact list (footer, and the About and Contact pages' own) is exactly: email, office.
+    const c = (p.lang === 'fr' ? fr : en).common.contact;
+    const lists = all(p.html, /<ul class="contact-list contact-list-[a-z]+">([\s\S]*?)<\/ul>/g);
+    assert.equal(lists.length, ['about', 'contact'].includes(p.page) ? 2 : 1, `${p.file}: contact lists`);
+    for (const list of lists) {
+      assert.deepEqual(all(list, /<span class="contact-label">([^<]+)<\/span>/g), [c.email, c.office], p.file);
+      assert.match(list, new RegExp(`<a href="mailto:${config.CONTACT.email}" data-cta="[a-z]+">${config.CONTACT.email}</a>`), p.file);
+      assert.ok(list.includes(`<span>${c.address}</span>`), `${p.file}: office kept`);
+      assert.doesNotMatch(list, /target="_blank"/, p.file);
+    }
+  }
+  // The contact page keeps its "reach us directly" block, in both languages.
+  for (const p of pages.filter((q) => q.page === 'contact')) {
+    const direct = (p.lang === 'fr' ? build.CONTENT.fr : en).pages.contact.direct;
+    assert.match(p.html, new RegExp(`<h2 class="aside-title">${direct.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</h2>\\s*<ul class="contact-list contact-list-aside">`), p.file);
+  }
+  // The browser script has no WhatsApp handling left and one address.
+  const js = read('main.js');
+  assert.doesNotMatch(js, /whatsapp/i);
+  assert.deepEqual([...new Set(all(js, /mailto:([a-z0-9._-]+@[a-z0-9.-]+)/gi))], []);
+  assert.equal((js.match(/contact@teranga-tech\.com/g) || []).length, 1, 'declared once (CONTACT_EMAIL)');
 });
 
 test('sitemap lists every page in both languages with alternates; robots points to it', () => {

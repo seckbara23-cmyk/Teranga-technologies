@@ -30,7 +30,7 @@ Outreach templates, service packages and an SEO plan for Teranga Technologies. F
 ```
 [Your name], [Role]
 Teranga Technologies · teranga-tech.com
-WhatsApp: +221 70 715 7070
+contact@teranga-tech.com
 ```
 
 Website links: in French messages, link to `teranga-tech.com/?lang=fr` (the site opens in French); in English messages, `teranga-tech.com/?lang=en`. To see which channel converts, you can add `&utm_source=linkedin` or `&utm_source=email` once analytics is enabled.
@@ -212,7 +212,7 @@ Send in the same thread. Keep only the idea that matches the segment.
 >
 > I haven't heard back, so I'll assume [topic] isn't a priority right now. That is completely fine.
 >
-> I won't follow up again. If it becomes relevant, reply to this email or reach us at teranga-tech.com or on WhatsApp at +221 70 715 7070.
+> I won't follow up again. If it becomes relevant, reply to this email or reach us at teranga-tech.com or contact@teranga-tech.com.
 >
 > Thank you for your time, and good luck with [specific initiative].
 
@@ -224,7 +224,7 @@ Send in the same thread. Keep only the idea that matches the segment.
 >
 > Sans retour de votre part, je suppose que [sujet] n'est pas une priorité en ce moment, ce qui est tout à fait normal.
 >
-> Je ne vous relancerai pas. Si le sujet redevient d'actualité, il vous suffit de répondre à ce message, ou de nous écrire via teranga-tech.com ou sur WhatsApp au +221 70 715 7070.
+> Je ne vous relancerai pas. Si le sujet redevient d'actualité, il vous suffit de répondre à ce message, ou de nous écrire via teranga-tech.com ou à contact@teranga-tech.com.
 >
 > Merci pour votre temps, et bonne continuation pour [initiative].
 

@@ -15,7 +15,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 export const DEFAULTS = { project: 'prj_pFf2inKU2qMVBZM0bP4tEQeLLJGo', team: 'team_Wp0z3ITrNPAmPWmCVhyFpIxF' };
-export const EVENT_NAMES = ['service_cta_click', 'case_study_click', 'contact_form_start', 'contact_form_validation_error', 'lead_submit_success', 'lead_submit_failure', 'whatsapp_click', 'email_click'];
+export const EVENT_NAMES = ['service_cta_click', 'case_study_click', 'contact_form_start', 'contact_form_validation_error', 'lead_submit_success', 'lead_submit_failure', 'email_click'];
 
 /** One Web Analytics query → its `data` array. `api(pathWithQuery)` returns the parsed JSON body. */
 async function rows(api, kind, { project, team, since, until }, by, filter, limit = 50) {

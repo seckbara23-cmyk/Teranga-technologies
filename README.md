@@ -65,11 +65,11 @@ npm start                 # http://localhost:3000
 |---|---|
 | `RESEND_API_KEY` | Resend API key with sending access (Vercel type **Sensitive**). Server-side only |
 | `RESEND_FROM_EMAIL` | Sender on a domain verified in Resend: `Teranga Technologies <notifications@teranga-tech.com>` |
-| `LEAD_NOTIFICATION_EMAIL` | Inbox that receives requests (`seckbara23@gmail.com`); up to five addresses, comma-separated |
+| `LEAD_NOTIFICATION_EMAIL` | Private inbox that receives requests; up to five addresses, comma-separated. Set it in Vercel only: it is never published, and it is not the public address `contact@teranga-tech.com` (`CONTACT.email` in `site/config.mjs`) |
 | `ALLOWED_ORIGIN` | Optional. Only needed if another domain must call the API cross-origin |
 | `CONTACT_RATE_LIMIT` | Requests per IP before a 429 (default 5): per 10 min per instance on Vercel, per 15 min on the local server |
 
-Set the three Resend variables in Vercel for **Production and Preview**, then redeploy. If any is missing or malformed, the API answers a generic 503, logs which variable is wrong (never its value), and visitors see the error with the pre-filled email/WhatsApp fallback. Do not set `RESEND_BASE_URL` outside tests. Setup, DNS and delivery test: `docs/commercial-operating-guide.md` §1.
+Set the three Resend variables in Vercel for **Production and Preview**, then redeploy. If any is missing or malformed, the API answers a generic 503, logs which variable is wrong (never its value), and visitors see the error with the pre-filled email fallback (to the public address). Do not set `RESEND_BASE_URL` outside tests. Setup, DNS and delivery test: `docs/commercial-operating-guide.md` §1.
 
 Delivery: the API returns success only after Resend accepts the message (an email id). Acceptance is not inbox delivery; check Resend → Emails for Delivered/Bounced. Each submission uses its own Resend idempotency key (safe retries on 429/5xx), and an identical request repeated within 10 minutes is not sent twice.
 

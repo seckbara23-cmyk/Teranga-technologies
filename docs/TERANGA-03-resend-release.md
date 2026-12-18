@@ -89,7 +89,7 @@ TERANGA-02 (`d730dcd`) was approved and merged but is **not live**. Releasing TE
 | Browser, local (Chrome + axe-core 4.10; server.js with the **real Resend SDK** pointed at a local fake Resend API) | 34 journeys | **34/34** (run 1 and run 2) — see §7 |
 | Browser, preview | 29 journeys incl. one real unmocked submission | **29/29** (real submission → 503 + honest pre-filled fallback; 0 axe violations at 4 widths × EN/FR; layout/axe contexts bypass CSP only to inject axe) |
 | Dependency audit | `npm audit` | 0 vulnerabilities |
-| Real delivery to seckbara23@gmail.com | — | **Not run**: no Resend key/verified domain. Will be run by the owner (guide §1 step 8) |
+| Real delivery to the owner's private inbox | — | **Not run**: no Resend key/verified domain. Will be run by the owner (guide §1 step 8) |
 
 ## 6. Resend and DNS status (run 2)
 
@@ -98,7 +98,7 @@ TERANGA-02 (`d730dcd`) was approved and merged but is **not live**. Releasing TE
 | Domain `teranga-tech.com` in Resend | Verified (reported by the owner, region EU West / Ireland) | Not readable from this session; corroborated by DNS below and by Resend accepting a send from `notifications@teranga-tech.com` |
 | DNS records (Vercel DNS, created by the owner) | Present and resolving via 8.8.8.8 | TXT `resend._domainkey` (DKIM public key); CNAME `send` → `send.forge.rmta.net` (MX `feedback.forge.rmta.net` + SPF behind it); CNAME `rsend` → `rsend-euw1.forge.rmta.net` |
 | Existing mail records | Untouched | No root MX/SPF existed; nothing replaced |
-| DMARC | Not present | Optional: `_dmarc` TXT `v=DMARC1; p=none; rua=mailto:seckbara23@gmail.com` |
+| DMARC | Not present | Optional: `_dmarc` TXT `v=DMARC1; p=none; rua=mailto:<reports address>` |
 | `RESEND_API_KEY` | **Preview only**, type Sensitive (verified by name/target/type; value never read) | **Add for Production at release time** (same Sensitive type) |
 | `RESEND_FROM_EMAIL` | Production + Preview (edited by the owner 23:30 UTC) | Resolved at runtime to the `teranga-tech.com` domain (log `fromDomain`) |
 | `LEAD_NOTIFICATION_EMAIL` | Production + Preview | Resolved at runtime to 1 recipient (log `recipients`) |
@@ -147,7 +147,7 @@ Browser evidence (local, real SDK → fake Resend API): discovery request accept
 | P1 | Resend domain `teranga-tech.com` **Verified** (DKIM + return path records added from Resend) | ✅ owner-reported; DNS resolves; send accepted |
 | P2 | `RESEND_API_KEY` (sending access, Sensitive) in Production + Preview | 🟡 Preview ✅ · Production ❌ owner |
 | P3 | `RESEND_FROM_EMAIL`, `LEAD_NOTIFICATION_EMAIL` in Production + Preview | ✅ |
-| P4 | Preview redeployed after P1–P2; real delivery test arrives in seckbara23@gmail.com and shows **Delivered** in Resend; Vercel log `Lead accepted by Resend` with the same ref | 🟡 accepted (id `01a165fc-…`, ref `TT-20261022-C41B`); owner to confirm Gmail + Resend status |
+| P4 | Preview redeployed after P1–P2; real delivery test arrives in the owner's private inbox and shows **Delivered** in Resend; Vercel log `Lead accepted by Resend` with the same ref | 🟡 accepted (id `01a165fc-…`, ref `TT-20261022-C41B`); owner to confirm Gmail + Resend status |
 | P5 | PR opened, reviewed, CI green | 🟡 CI green on `b7ebcfe`; PR to open |
 | P6 | Vercel production branch set to `master` (or manual promotion agreed) | ❌ owner approval |
 | P7 | Explicit owner approval to merge and release (names the merge SHA) | ❌ |

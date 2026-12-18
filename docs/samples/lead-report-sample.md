@@ -60,7 +60,7 @@ Interactions recorded by the page, not leads. A success event means the server a
 | Form fields flagged by the page | 18 |
 | Requests accepted (lead_submit_success) | 11 |
 | Requests that failed (lead_submit_failure) | 2 (network 2) |
-| WhatsApp / email link clicks | 14 / 9 |
+| Email link clicks | 9 |
 
 Unavailable: campaigns (utmSource; needs Web Analytics Plus).
 

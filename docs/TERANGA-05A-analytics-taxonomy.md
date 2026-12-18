@@ -21,9 +21,10 @@ Properties are listed in priority order: when forwarding to Vercel, only the fir
 | `contact_form_start` | First typed character or selection in the form on that page view (focus alone does not count; the hidden anti-spam field is ignored) | `service`: the service selected at that moment, or `none` | Again on the same page view, until "Send another request" resets the form |
 | `contact_form_validation_error` | Submit blocked by the browser-side checks | `fields`: invalid field names, comma-separated, in form order, e.g. `email,message` | Server-side rejections (see `lead_submit_failure`) |
 | `lead_submit_success` | `/api/contact` answered 2xx, after the confirmation is shown | `service` | Any non-2xx answer, a network error or a timeout; a repeated answer for a reference already reported |
-| `lead_submit_failure` | Submission failed; the visitor sees the error with pre-filled email/WhatsApp links | `reason`: `network`, `timeout` (15 s), `rate_limited` (429), `rejected` (other 4xx), `server` (5xx: Resend refused, not configured or unavailable) · `service` | — |
-| `whatsapp_click` | Any `https://wa.me/` link is clicked | `location`: `aside` (contact page), `footer`, `dark` (about page), `form-fallback` (after a failed submission), `inline` (link in text) | — |
-| `email_click` | Any `mailto:` link is clicked | `location`: as above, plus `final` / `ai-final` (closing band) | — |
+| `lead_submit_failure` | Submission failed; the visitor sees the error with a pre-filled email link | `reason`: `network`, `timeout` (15 s), `rate_limited` (429), `rejected` (other 4xx), `server` (5xx: Resend refused, not configured or unavailable) · `service` | — |
+| `email_click` | Any `mailto:` link is clicked | `location`: `aside` (contact page), `footer`, `dark` (about page), `form-fallback` (after a failed submission), `inline` (link in text), `final` / `ai-final` (closing band) | — |
+
+`whatsapp_click` was retired on 2026-12-17 (TERANGA-CONTACT-HOTFIX-01): the site no longer publishes a WhatsApp link or a phone number. Counts recorded before that date remain in Vercel Web Analytics.
 
 Every event in the page also carries `lang` and `page` (page key such as `contact`) and a timestamp. These are kept in the page only; Vercel records the page path itself.
 
@@ -38,7 +39,7 @@ Phone (`tel:`) and language-switch clicks are deliberately not events: they are 
 | Intent | `contact_form_start` | Events (Pro) |
 | Friction | `contact_form_validation_error`, `lead_submit_failure` by reason | Events (Pro) |
 | Lead | Rows in the tracker (one per accepted notification) | **Server / tracker: the number to report** |
-| Direct contact | `whatsapp_click`, `email_click` (intent only: what happens next is in WhatsApp or the inbox, recorded in the tracker if it becomes a lead) | Events (Pro) + tracker |
+| Direct contact | `email_click` (intent only: what happens next is in the inbox, recorded in the tracker if it becomes a lead) | Events (Pro) + tracker |
 | Qualified → Won | Tracker statuses | Tracker, `scripts/lead-report.mjs` |
 
 `lead_submit_success` should match the tracker's website rows for the same period. A gap means notifications not recorded in the tracker, or visitors with analytics blocked (ad blockers block `/_vercel/insights` for some visitors). The tracker wins.

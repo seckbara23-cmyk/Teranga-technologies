@@ -273,7 +273,7 @@ function renderEngagement(a) {
       ['Form fields flagged by the page', n('contact_form_validation_error')],
       ['Requests accepted (lead_submit_success)', n('lead_submit_success')],
       ['Requests that failed (lead_submit_failure)', `${n('lead_submit_failure')}${a.failureReasons.length ? ` (${a.failureReasons.map((f) => `${f.name} ${f.count}`).join(', ')})` : ''}`],
-      ['WhatsApp / email link clicks', `${n('whatsapp_click')} / ${n('email_click')}`],
+      ['Email link clicks', n('email_click')],
     ]),
     '',
     ...(a.unavailable.length ? [`Unavailable: ${a.unavailable.map(cellText).join('; ')}.`, ''] : []),
