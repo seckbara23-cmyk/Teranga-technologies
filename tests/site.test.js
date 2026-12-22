@@ -379,7 +379,7 @@ test('TINADO Academy is the flagship case study, credited to Teranga, with no en
     assert.deepEqual([cs.name, card.name], ['TINADO Academy', 'TINADO Academy']);
     assert.ok(cs.badge && cs.badge === card.badge, `${lang}: one flagship label`);
     assert.equal(c.pages.work.cases.filter((x) => x.badge).length, 1, `${lang}: a single flagship`);
-    assert.match(cs.summary, lang === 'fr' ? /Conçue, développée et éditée par Teranga Technologies/ : /Designed, built and published by Teranga Technologies/);
+    assert.match(cs.summary, lang === 'fr' ? /Conçue et développée par Teranga Technologies/ : /Designed and developed by Teranga Technologies/);
     assert.match(cs.summary, lang === 'fr' ? /intelligence sectorielle, de compétences et de préparation/ : /industry intelligence, skills and readiness platform/);
     // Six capability lines, in the order of the brief; AI output is described as drafts under human validation.
     assert.equal(cs.solution.length, 6);
@@ -391,7 +391,11 @@ test('TINADO Academy is the flagship case study, credited to Teranga, with no en
     // an indicator, AI Studio is activated on request, and one owner account combines two roles.
     assert.match(said, lang === 'fr' ? /signalement au relecteur des affirmations non étayées/ : /unsupported statements flagged for the reviewer/);
     assert.match(said, lang === 'fr' ? /à titre d’indicateur et non de qualification/ : /as an indicator, not a qualification/);
-    assert.match(cs.results, lang === 'fr' ? /AI Studio est activé par Teranga Technologies, sur demande/ : /AI Studio is activated by Teranga Technologies on request/);
+    assert.match(cs.results, lang === 'fr' ? /AI Studio est développé et a été testé en production avec un fournisseur d’IA réel ; il est activé sur demande/ : /AI Studio is implemented and has been tested in production with a live AI provider; it is activated on request/);
+    assert.match(cs.results, lang === 'fr' ? /référentiel de compétences est en place, sans contenu publié à ce jour/ : /skills framework is in place, with no content published yet/);
+    // Ownership stays neutral pending formal agreements (owner decision, 2026-12-22): development credit only.
+    const neutral = JSON.stringify([cs, card, c.common.shotAlt.tinado, c.pages.home.work.intro]);
+    assert.doesNotMatch(neutral, /published by|owned|owner|ownership|proprietary|\bour (own|flagship|platform)|éditée? par|éditeur|propriét|\bnotre plateforme/i, `${lang}: no ownership statement`);
     assert.doesNotMatch(said, /each statement citing|chaque affirmation renvoyant|administrator cannot also|administrateur ne peut pas/i);
     assert.doesNotMatch(said, /\d+\s*(%|learners|apprenants|students|users|utilisateurs|organisations|institutions|établissements|courses\b|cours\b)/i, `${lang}: no usage figure`);
     assert.doesNotMatch(said, /endorse|approved by|accredit|recogni[sz]ed by|on behalf of|in partnership|partner|client|ministry|government|agréé|homologu|reconnue? par|approuvée? par|pour le compte|en partenariat|partenaire|ministère|gouvernement|État\b/i, `${lang}: no endorsement or third party`);
@@ -411,6 +415,8 @@ test('TINADO Academy is the flagship case study, credited to Teranga, with no en
   const register = read('docs/TERANGA-05B-proof-register.md');
   assert.match(register, /### 4\.2 TINADO Academy — claims and evidence/);
   assert.match(register, /No institution is named/);
+  assert.match(register, /\*\*Ownership: not stated\.\*\*/);
+  assert.doesNotMatch(register.split('\n').find((l) => l.startsWith('| **TINADO Academy** ')), /Teranga's own product|owned/i);
   for (const ext of ['png', 'webp']) assert.ok(fs.existsSync(path.join(root, `assets/portfolio/tinado-academy.${ext}`)), ext);
   assert.match(read('docs/TERANGA-05A-analytics-taxonomy.md'), /`project`: `tinado` /);
 });

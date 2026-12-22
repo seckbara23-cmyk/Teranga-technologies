@@ -19,6 +19,8 @@ There is no separate page for TINADO Academy: every case study on this site is a
 
 - Each claim is listed with its evidence in `TERANGA-05B-proof-register.md`, §4.2.
 - No institution, partner or client is named, and nothing suggests an endorsement.
+- Teranga Technologies is credited as designer and developer. Nothing is said about ownership, pending formal commercial agreements.
+- What is built and what is enabled are told apart: AI Studio is "tested in production … activated on request", and the skills framework has "no content published yet".
 - No learner count, outcome or testimonial is given. The page says that results are not yet published, that the published courses are demonstration content, and that attestations are not official credentials.
 - The screenshot is the product's public home page. No screen behind sign-in is shown.
 
@@ -59,10 +61,12 @@ CI and preview results are in the pull request.
 
 ## Owner decisions before the merge
 
-1. **Screenshot:** approve the image of the public home page, or supply another.
-2. **Link:** confirm the link to tinado-academy.com, whose pages ask search engines not to index them.
-3. **AI Studio:** confirm that it is available in production. The page says it is activated on request.
-4. **Positioning:** "industry intelligence" is the owner's wording. The page describes no feature built on real industry cases.
+Decided on 22 December 2026 and applied: neutral ownership wording, no institution named, AI Studio kept with its production state described, link to www.tinado-academy.com kept (invitation-only and `noindex` unchanged). Details: proof register, §4.2.
+
+Still open:
+
+1. **Screenshot:** final visual approval. It holds no confidential or personal information, but shows the product's own notice "développée et éditée par Teranga Technologies" and its copyright line.
+2. **Release:** explicit authorization to merge and deploy.
 
 ## Rollback
 

@@ -56,7 +56,7 @@ export default {
       sign: 'The AI drafts. Only the radiologist can validate and sign.',
     },
     shotAlt: {
-      tinado: 'TINADO Academy home page: online training for logistics and international trade, a platform developed and published by Teranga Technologies',
+      tinado: 'TINADO Academy home page: online training for logistics and international trade, a platform developed by Teranga Technologies',
       radiora: 'Radiora Medical home page: AI-assisted radiology reports for clinics',
       edusen: 'ScolaTech home page: school management platform for Senegalese schools',
       xp: 'XP Client Academy home page',
@@ -99,7 +99,7 @@ export default {
       work: {
         eyebrow: 'Selected work',
         title: 'Products we designed and built',
-        intro: 'Our flagship platform and two more products, described by what they do today.',
+        intro: 'A flagship platform and two more products, described by what they do today.',
         projects: [
           { key: 'tinado', badge: 'Flagship project', sector: 'Institutional learning platform', name: 'TINADO Academy', text: 'An industry intelligence, skills and readiness platform for logistics and international trade: institutional training, assessments, AI-assisted course and video production, and reporting, under role-based governance.', link: { page: 'work', hash: 'tinado' }, linkLabel: 'Read the case study' },
           { key: 'radiora', sector: 'Healthcare AI', name: 'Radiora Medical', text: 'AI-assisted radiology reporting: dictation is structured into a draft report that the radiologist reviews, validates and signs.', link: { page: 'work', hash: 'radiora' }, linkLabel: 'Read the case study' },
@@ -291,7 +291,7 @@ export default {
           badge: 'Flagship project',
           sector: 'Institutional learning · Logistics and international trade',
           name: 'TINADO Academy',
-          summary: 'An industry intelligence, skills and readiness platform for logistics and international trade: more than a learning management system. Designed, built and published by Teranga Technologies.',
+          summary: 'An industry intelligence, skills and readiness platform for logistics and international trade: more than a learning management system. Designed and developed by Teranga Technologies.',
           context: 'In logistics, maritime transport and international trade, training institutions and employers need to know more than who finished a course: which skills people hold, and how ready they are for the job.',
           problem: 'A conventional learning management system records enrolments and completions. It does not connect courses to a skills framework, show how prepared each learner is, or give an institution the role separation and traceability it needs to run training under its own governance.',
           solution: [
@@ -312,7 +312,7 @@ export default {
           ],
           safeguardTitle: 'Human validation of AI content',
           safeguard: 'AI output is always a draft. A person reviews each item against its cited sources and approves or rejects it; the platform records who decided, with the reason when an item was flagged, and nothing is published without that decision. Learner data is never sent to the AI.',
-          results: 'In production since December 2026 at tinado-academy.com, with access by invitation only; AI Studio is activated by Teranga Technologies on request. The courses published today are demonstration content written by Teranga Technologies, and attestations confirm course completion: they are not official credentials. Quantitative outcomes are not yet published.',
+          results: 'In production since December 2026 at tinado-academy.com, with access by invitation only. AI Studio is implemented and has been tested in production with a live AI provider; it is activated on request. The skills framework is in place, with no content published yet. The courses published today are demonstration content written by Teranga Technologies, and attestations confirm course completion: they are not official credentials. Quantitative outcomes are not yet published.',
         },
         {
           key: 'radiora', id: 'radiora', service: 'ai',

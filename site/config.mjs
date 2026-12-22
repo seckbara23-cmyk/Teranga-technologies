@@ -45,7 +45,7 @@ export const CONTACT = {
 };
 
 export const PRODUCTS = {
-  // TINADO Academy: Teranga's own platform. The image is a capture of its public home page (2026-12-22).
+  // TINADO Academy: designed and developed by Teranga (no ownership statement: proof register §4.2). The image is a capture of its public home page (2026-12-22).
   tinado:   { url: 'https://www.tinado-academy.com', image: 'tinado-academy', width: 1280, height: 688, webp: true },
   radiora:  { url: 'https://radiora.vercel.app', image: 'radiora-medical', width: 436, height: 282, webp: true },
   // ScolaTech, formerly EduSen (renamed 2026-06-09; key kept so /work#edusen links and analytics values stay stable)

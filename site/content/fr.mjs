@@ -54,7 +54,7 @@ export default {
       sign: 'L’IA rédige. Seul le radiologue peut valider et signer.',
     },
     shotAlt: {
-      tinado: 'Page d’accueil de TINADO Academy : formation en ligne aux métiers de la logistique et du commerce international, plateforme développée et éditée par Teranga Technologies',
+      tinado: 'Page d’accueil de TINADO Academy : formation en ligne aux métiers de la logistique et du commerce international, plateforme développée par Teranga Technologies',
       radiora: 'Page d’accueil de Radiora Medical : comptes rendus radiologiques assistés par IA pour les cliniques',
       edusen: 'Page d’accueil de ScolaTech : plateforme de gestion scolaire pour les établissements sénégalais',
       xp: 'Page d’accueil de XP Client Academy',
@@ -97,7 +97,7 @@ export default {
       work: {
         eyebrow: 'Réalisations',
         title: 'Des produits que nous avons conçus et développés',
-        intro: 'Notre plateforme phare et deux autres produits, décrits par ce qu’ils font aujourd’hui.',
+        intro: 'Une plateforme phare et deux autres produits, décrits par ce qu’ils font aujourd’hui.',
         projects: [
           { key: 'tinado', badge: 'Projet phare', sector: 'Plateforme de formation institutionnelle', name: 'TINADO Academy', text: 'Une plateforme d’intelligence sectorielle, de compétences et de préparation professionnelle pour la logistique et le commerce international : formation institutionnelle, évaluations, production de cours et de vidéos assistée par IA et reporting, avec une gouvernance par rôles.', link: { page: 'work', hash: 'tinado' }, linkLabel: 'Lire l’étude de cas' },
           { key: 'radiora', sector: 'IA santé', name: 'Radiora Medical', text: 'Compte rendu radiologique assisté par IA : la dictée devient un brouillon structuré que le radiologue relit, valide et signe.', link: { page: 'work', hash: 'radiora' }, linkLabel: 'Lire l’étude de cas' },
@@ -289,7 +289,7 @@ export default {
           badge: 'Projet phare',
           sector: 'Formation institutionnelle · Logistique et commerce international',
           name: 'TINADO Academy',
-          summary: 'Une plateforme d’intelligence sectorielle, de compétences et de préparation professionnelle pour la logistique et le commerce international : bien plus qu’un LMS. Conçue, développée et éditée par Teranga Technologies.',
+          summary: 'Une plateforme d’intelligence sectorielle, de compétences et de préparation professionnelle pour la logistique et le commerce international : bien plus qu’un LMS. Conçue et développée par Teranga Technologies.',
           context: 'Dans la logistique, le transport maritime et le commerce international, les organismes de formation et les employeurs ont besoin de savoir plus que « qui a terminé un cours » : quelles compétences sont acquises, et quel est le niveau de préparation de chacun à son poste.',
           problem: 'Un LMS classique enregistre des inscriptions et des achèvements. Il ne relie pas les cours à un référentiel de compétences, ne montre pas le niveau de préparation de chaque apprenant, et n’offre pas à une institution la séparation des rôles et la traçabilité nécessaires pour piloter ses formations selon sa propre gouvernance.',
           solution: [
@@ -310,7 +310,7 @@ export default {
           ],
           safeguardTitle: 'Validation humaine des contenus IA',
           safeguard: 'Ce que produit l’IA reste un brouillon. Une personne relit chaque élément à côté de ses sources, puis l’approuve ou le rejette ; la plateforme enregistre qui a décidé, avec la raison lorsqu’un élément était signalé, et rien n’est publié sans cette décision. Aucune donnée d’apprenant n’est envoyée à l’IA.',
-          results: 'En production depuis décembre 2026 sur tinado-academy.com, avec un accès sur invitation uniquement ; AI Studio est activé par Teranga Technologies, sur demande. Les formations publiées aujourd’hui sont des contenus de démonstration rédigés par Teranga Technologies, et les attestations confirment l’achèvement d’un cours : ce ne sont pas des titres officiels. Les résultats chiffrés ne sont pas encore publiés.',
+          results: 'En production depuis décembre 2026 sur tinado-academy.com, avec un accès sur invitation uniquement. AI Studio est développé et a été testé en production avec un fournisseur d’IA réel ; il est activé sur demande. Le référentiel de compétences est en place, sans contenu publié à ce jour. Les formations publiées aujourd’hui sont des contenus de démonstration rédigés par Teranga Technologies, et les attestations confirment l’achèvement d’un cours : ce ne sont pas des titres officiels. Les résultats chiffrés ne sont pas encore publiés.',
         },
         {
           key: 'radiora', id: 'radiora', service: 'ai',
