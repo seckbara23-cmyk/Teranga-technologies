@@ -367,6 +367,60 @@ test('no fixed delivery timeline is published (scope-dependent wording only)', (
   }
 });
 
+test('TINADO Academy is the flagship case study, credited to Teranga, with no endorsement or outcome claim', () => {
+  // TT-PORTFOLIO-TINADO-01. The product's own public site names its publisher and no institution; so does this one.
+  assert.equal(config.PRODUCTS.tinado.url, 'https://www.tinado-academy.com');
+  assert.equal(Object.keys(config.PRODUCTS)[0], 'tinado');
+  for (const [lang, c] of [['en', en], ['fr', fr]]) {
+    const cs = c.pages.work.cases[0];
+    const card = c.pages.home.work.projects[0];
+    assert.equal(cs.key, 'tinado', `${lang}: first case study`);
+    assert.equal(card.key, 'tinado', `${lang}: first project on the home page`);
+    assert.deepEqual([cs.name, card.name], ['TINADO Academy', 'TINADO Academy']);
+    assert.ok(cs.badge && cs.badge === card.badge, `${lang}: one flagship label`);
+    assert.equal(c.pages.work.cases.filter((x) => x.badge).length, 1, `${lang}: a single flagship`);
+    assert.match(cs.summary, lang === 'fr' ? /Conçue et développée par Teranga Technologies/ : /Designed and developed by Teranga Technologies/);
+    assert.match(cs.summary, lang === 'fr' ? /intelligence sectorielle, de compétences et de préparation/ : /industry intelligence, skills and readiness platform/);
+    // Six capability lines, in the order of the brief; AI output is described as drafts under human validation.
+    assert.equal(cs.solution.length, 6);
+    assert.match(cs.safeguard, lang === 'fr' ? /reste un brouillon[\s\S]*rien n’est publié sans cette décision/ : /always a draft[\s\S]*nothing is published without that decision/);
+    // Status: invitation only, demonstration content, attestations that are not official, no outcome figure.
+    assert.match(cs.results, lang === 'fr' ? /sur invitation uniquement[\s\S]*contenus de démonstration[\s\S]*ce ne sont pas des titres officiels[\s\S]*ne sont pas encore publiés/ : /by invitation only[\s\S]*demonstration content[\s\S]*not official credentials[\s\S]*not yet published/);
+    const said = JSON.stringify([cs, card]);
+    // Limits found in the product's own records: AI statements can be unsupported (they are flagged), readiness is
+    // an indicator, AI Studio is activated on request, and one owner account combines two roles.
+    assert.match(said, lang === 'fr' ? /signalement au relecteur des affirmations non étayées/ : /unsupported statements flagged for the reviewer/);
+    assert.match(said, lang === 'fr' ? /à titre d’indicateur et non de qualification/ : /as an indicator, not a qualification/);
+    assert.match(cs.results, lang === 'fr' ? /AI Studio est développé et a été testé en production avec un fournisseur d’IA réel ; il est activé sur demande/ : /AI Studio is implemented and has been tested in production with a live AI provider; it is activated on request/);
+    assert.match(cs.results, lang === 'fr' ? /référentiel de compétences est en place, sans contenu publié à ce jour/ : /skills framework is in place, with no content published yet/);
+    // Ownership stays neutral pending formal agreements (owner decision, 2026-12-22): development credit only.
+    const neutral = JSON.stringify([cs, card, c.common.shotAlt.tinado, c.pages.home.work.intro]);
+    assert.doesNotMatch(neutral, /published by|owned|owner|ownership|proprietary|\bour (own|flagship|platform)|éditée? par|éditeur|propriét|\bnotre plateforme/i, `${lang}: no ownership statement`);
+    assert.doesNotMatch(said, /each statement citing|chaque affirmation renvoyant|administrator cannot also|administrateur ne peut pas/i);
+    assert.doesNotMatch(said, /\d+\s*(%|learners|apprenants|students|users|utilisateurs|organisations|institutions|établissements|courses\b|cours\b)/i, `${lang}: no usage figure`);
+    assert.doesNotMatch(said, /endorse|approved by|accredit|recogni[sz]ed by|on behalf of|in partnership|partner|client|ministry|government|agréé|homologu|reconnue? par|approuvée? par|pour le compte|en partenariat|partenaire|ministère|gouvernement|État\b/i, `${lang}: no endorsement or third party`);
+  }
+  for (const p of pages.filter((q) => ['home', 'work'].includes(q.page))) {
+    assert.match(p.html, /<img\b[^>]*src="\/assets\/portfolio\/tinado-academy\.png"[^>]*alt="[^"]*TINADO Academy[^"]*Teranga Technologies[^"]*"/, `${p.file}: screenshot alt`);
+    assert.match(p.html, new RegExp(`href="${config.pathFor(p.lang, 'work', 'tinado')}"|id="tinado"`), p.file);
+  }
+  for (const p of pages.filter((q) => q.page === 'work')) {
+    // First on the page, one h2, the visit button opens the product in a new tab, the CTA preselects a service.
+    assert.ok(p.html.indexOf('id="tinado"') > 0 && p.html.indexOf('id="tinado"') < p.html.indexOf('id="radiora"'), `${p.file}: order`);
+    assert.match(p.html, /<a href="https:\/\/www\.tinado-academy\.com" class="btn btn-outline" data-cta="case-tinado-visit" data-case="tinado" target="_blank" rel="noopener noreferrer">/, p.file);
+    assert.match(p.html, new RegExp(`href="${config.pathFor(p.lang, 'contact')}\\?service=saas" class="btn btn-navy" data-cta="case-tinado"`), p.file);
+  }
+  for (const p of pages.filter((q) => q.page === 'home')) assert.equal((p.html.match(/class="project-card project-card-flagship"/g) || []).length, 1, p.file);
+  // The claims are recorded with their evidence, and the image is the one the register describes.
+  const register = read('docs/TERANGA-05B-proof-register.md');
+  assert.match(register, /### 4\.2 TINADO Academy — claims and evidence/);
+  assert.match(register, /No institution is named/);
+  assert.match(register, /\*\*Ownership: not stated\.\*\*/);
+  assert.doesNotMatch(register.split('\n').find((l) => l.startsWith('| **TINADO Academy** ')), /Teranga's own product|owned/i);
+  for (const ext of ['png', 'webp']) assert.ok(fs.existsSync(path.join(root, `assets/portfolio/tinado-academy.${ext}`)), ext);
+  assert.match(read('docs/TERANGA-05A-analytics-taxonomy.md'), /`project`: `tinado` /);
+});
+
 test('XP Client Academy is attributed to its owner, XP Client Consulting; no native-app claim', () => {
   for (const p of pages.filter((q) => q.page === 'work')) {
     const item = attr(p.html, /(<li class="more-card"[\s\S]*?xpclient-academy\.com[\s\S]*?<\/li>)/);

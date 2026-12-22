@@ -619,8 +619,16 @@ p { text-wrap: pretty; }
 .project-card .browser-frame { margin: 22px 22px 0; border-radius: var(--r-md); }
 .project-card-body { display: flex; flex-direction: column; gap: 10px; padding: 24px 26px 28px; flex: 1; }
 .project-card-body h3 { font-size: 1.5rem; }
-.project-card-body p:not(.eyebrow) { color: var(--muted); }
+.project-card-body p:not(.eyebrow):not(.tag) { color: var(--muted); }
 .project-card-body .text-link { margin-top: auto; padding-top: 6px; }
+/* Flagship project: one card across the grid, screenshot beside the text. */
+.project-card-flagship { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+.project-card-flagship .browser-frame { flex: 1 1 54%; min-width: 0; margin: 26px 0 26px 26px; }
+.project-card-flagship .project-card-body { flex: 1 1 46%; min-width: 0; gap: 14px; padding: clamp(26px, 3.4vw, 48px); }
+.project-card-flagship .project-card-body h3 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); }
+.project-card-flagship .project-card-body .text-link { margin-top: 4px; }
+.project-card-body .tag { margin-bottom: 4px; }
+.case-head .tag { width: fit-content; margin-bottom: 14px; }
 
 .why-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
 .why-intro .section-heading { margin-bottom: 28px; }
@@ -775,6 +783,7 @@ p { text-wrap: pretty; }
 .tag-shipped { background: #E4F4EC; color: #0B5A37; }
 .tag-offered { background: #E7EEFF; color: #1A3FA3; }
 .tag-method { background: var(--paper-2); color: var(--navy-700); }
+.tag-flagship { background: var(--amber-tint); color: #7A4700; }
 
 .example-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 88px); align-items: center; }
 .example-copy .section-heading { margin-bottom: 22px; }
@@ -1029,6 +1038,9 @@ p { text-wrap: pretty; }
   .case-media, .contact-aside { position: static; }
   .contact-grid .form-card { order: -1; }
   .case-media .browser-frame { max-width: 560px; }
+  .project-card-flagship { flex-direction: column; align-items: stretch; }
+  .project-card-flagship .browser-frame { flex: none; margin: 22px 22px 0; }
+  .project-card-flagship .project-card-body { flex: none; padding: 24px 26px 28px; }
   .more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .step-row { grid-template-columns: minmax(0, 1fr); }
   .heading-row { flex-direction: column; align-items: flex-start; }

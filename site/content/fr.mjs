@@ -54,6 +54,7 @@ export default {
       sign: 'L’IA rédige. Seul le radiologue peut valider et signer.',
     },
     shotAlt: {
+      tinado: 'Page d’accueil de TINADO Academy : formation en ligne aux métiers de la logistique et du commerce international, plateforme développée par Teranga Technologies',
       radiora: 'Page d’accueil de Radiora Medical : comptes rendus radiologiques assistés par IA pour les cliniques',
       edusen: 'Page d’accueil de ScolaTech : plateforme de gestion scolaire pour les établissements sénégalais',
       xp: 'Page d’accueil de XP Client Academy',
@@ -96,8 +97,9 @@ export default {
       work: {
         eyebrow: 'Réalisations',
         title: 'Des produits que nous avons conçus et développés',
-        intro: 'Deux produits phares, décrits par ce qu’ils font aujourd’hui.',
+        intro: 'Une plateforme phare et deux autres produits, décrits par ce qu’ils font aujourd’hui.',
         projects: [
+          { key: 'tinado', badge: 'Projet phare', sector: 'Plateforme de formation institutionnelle', name: 'TINADO Academy', text: 'Une plateforme d’intelligence sectorielle, de compétences et de préparation professionnelle pour la logistique et le commerce international : formation institutionnelle, évaluations, production de cours et de vidéos assistée par IA et reporting, avec une gouvernance par rôles.', link: { page: 'work', hash: 'tinado' }, linkLabel: 'Lire l’étude de cas' },
           { key: 'radiora', sector: 'IA santé', name: 'Radiora Medical', text: 'Compte rendu radiologique assisté par IA : la dictée devient un brouillon structuré que le radiologue relit, valide et signe.', link: { page: 'work', hash: 'radiora' }, linkLabel: 'Lire l’étude de cas' },
           { key: 'edusen', sector: 'SaaS éducation', name: 'ScolaTech (anciennement EduSen)', text: 'Gestion scolaire pour les écoles privées du Sénégal : dossiers élèves, présences, frais de scolarité et bulletins sur une seule plateforme.', link: { page: 'work', hash: 'edusen' }, linkLabel: 'Lire l’étude de cas' },
         ],
@@ -267,11 +269,11 @@ export default {
 
     work: {
       title: 'Réalisations — études de cas logiciels et IA | Teranga Technologies',
-      description: 'Nos études de cas : Radiora Medical, comptes rendus radiologiques assistés par IA, et ScolaTech (anciennement EduSen), plateforme de gestion scolaire au Sénégal.',
+      description: 'Nos études de cas : TINADO Academy, plateforme de compétences et de préparation ; Radiora Medical, comptes rendus radiologiques par IA ; ScolaTech, gestion scolaire.',
       hero: {
         eyebrow: 'Réalisations',
         title: 'Des produits que nous avons conçus et développés',
-        lead: 'Deux études de cas phares et trois autres produits, décrits par ce qu’ils font réellement. Nous partageons les chiffres à jour lors d’un appel découverte, en attendant la publication de résultats mesurés.',
+        lead: 'Trois études de cas et trois autres produits, décrits par ce qu’ils font réellement. Nous partageons les chiffres à jour lors d’un appel découverte, en attendant la publication de résultats mesurés.',
       },
       labels: {
         context: 'Contexte',
@@ -282,6 +284,34 @@ export default {
         discuss: 'Parlons d’un projet similaire',
       },
       cases: [
+        {
+          key: 'tinado', id: 'tinado', service: 'saas',
+          badge: 'Projet phare',
+          sector: 'Formation institutionnelle · Logistique et commerce international',
+          name: 'TINADO Academy',
+          summary: 'Une plateforme d’intelligence sectorielle, de compétences et de préparation professionnelle pour la logistique et le commerce international : bien plus qu’un LMS. Conçue et développée par Teranga Technologies.',
+          context: 'Dans la logistique, le transport maritime et le commerce international, les organismes de formation et les employeurs ont besoin de savoir plus que « qui a terminé un cours » : quelles compétences sont acquises, et quel est le niveau de préparation de chacun à son poste.',
+          problem: 'Un LMS classique enregistre des inscriptions et des achèvements. Il ne relie pas les cours à un référentiel de compétences, ne montre pas le niveau de préparation de chaque apprenant, et n’offre pas à une institution la séparation des rôles et la traçabilité nécessaires pour piloter ses formations selon sa propre gouvernance.',
+          solution: [
+            'Gestion institutionnelle de la formation : des formations composées de cours, de modules et de leçons (texte, vidéo, PDF), des comptes ouverts sur invitation uniquement et une progression suivie leçon par leçon',
+            'Administration des cours et des évaluations : quiz et examens finaux avec seuil de réussite, nombre de tentatives et correction automatique ; aperçu apprenant et publication contrôlée',
+            'AI Studio : des brouillons de cours, de quiz et d’examens générés à partir de documents de référence, avec renvoi aux pages sources et signalement au relecteur des affirmations non étayées, et des leçons transformées en vidéos narrées en français',
+            'Compétences et préparation : un référentiel de compétences relié aux cours, un profil de compétences pour chaque apprenant et une vue de sa préparation par formation, calculés à partir des résultats enregistrés, à titre d’indicateur et non de qualification',
+            'Attestations d’achèvement en PDF, vérifiables en ligne par code ou QR code, sans exposer de donnée personnelle',
+            'Pilotage et reporting : tableaux de bord par rôle, résultats par cours et rapports agrégés qui masquent les groupes de moins de cinq personnes',
+          ],
+          decisionsTitle: 'Accès et gouvernance',
+          decisions: [
+            'Des rôles distincts pour l’administration, la responsabilité de formation, la rédaction des cours, la délivrance des attestations, l’animation, l’audit et l’apprentissage, vérifiés par le serveur et par la base de données elle-même',
+            'Les combinaisons de rôles incompatibles sont refusées : un auditeur n’a aucun autre rôle, et un auteur de cours ne peut pas délivrer d’attestations',
+            'Un journal d’audit chaîné et vérifiable, sans adresse, mot de passe ni code',
+            'Données et fichiers hébergés dans l’Union européenne (région de Paris)',
+            'Chaque version passe des contrôles automatiques, puis une recette, avant sa mise en ligne',
+          ],
+          safeguardTitle: 'Validation humaine des contenus IA',
+          safeguard: 'Ce que produit l’IA reste un brouillon. Une personne relit chaque élément à côté de ses sources, puis l’approuve ou le rejette ; la plateforme enregistre qui a décidé, avec la raison lorsqu’un élément était signalé, et rien n’est publié sans cette décision. Aucune donnée d’apprenant n’est envoyée à l’IA.',
+          results: 'En production depuis décembre 2026 sur tinado-academy.com, avec un accès sur invitation uniquement. AI Studio est développé et a été testé en production avec un fournisseur d’IA réel ; il est activé sur demande. Le référentiel de compétences est en place, sans contenu publié à ce jour. Les formations publiées aujourd’hui sont des contenus de démonstration rédigés par Teranga Technologies, et les attestations confirment l’achèvement d’un cours : ce ne sont pas des titres officiels. Les résultats chiffrés ne sont pas encore publiés.',
+        },
         {
           key: 'radiora', id: 'radiora', service: 'ai',
           sector: 'IA santé · Sénégal et Afrique de l’Ouest',
