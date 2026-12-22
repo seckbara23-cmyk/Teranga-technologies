@@ -131,9 +131,11 @@ export function capabilityCard(ctx, item, i) {
 
 /** FeaturedProject: compact project card linking to its case study. */
 export function featuredProject(ctx, p) {
-  return html`<article class="project-card" data-reveal>
+  // A project with a badge is the flagship: it spans the grid, image beside the text on wide screens.
+  return html`<article class="project-card${p.badge ? ' project-card-flagship' : ''}" data-reveal>
       ${browserFrame(ctx, p.key)}
       <div class="project-card-body">
+        ${p.badge ? tag(p.badge, 'flagship') : ''}
         <p class="eyebrow">${p.sector}</p>
         <h3>${p.name}</h3>
         <p>${p.text}</p>

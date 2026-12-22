@@ -198,6 +198,7 @@ function work(ctx) {
     <article class="section case-study${i % 2 ? ' surface-paper' : ''}" id="${cs.id}" aria-labelledby="case-${cs.id}-h">
       <div class="container">
         <header class="case-head" data-reveal>
+          ${cs.badge ? tag(cs.badge, 'flagship') : ''}
           <p class="eyebrow">${cs.sector}</p>
           <h2 id="case-${cs.id}-h">${cs.name}</h2>
           <p class="case-summary">${cs.summary}</p>

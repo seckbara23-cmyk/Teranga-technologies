@@ -56,6 +56,7 @@ export default {
       sign: 'The AI drafts. Only the radiologist can validate and sign.',
     },
     shotAlt: {
+      tinado: 'TINADO Academy home page: online training for logistics and international trade, a platform developed and published by Teranga Technologies',
       radiora: 'Radiora Medical home page: AI-assisted radiology reports for clinics',
       edusen: 'ScolaTech home page: school management platform for Senegalese schools',
       xp: 'XP Client Academy home page',
@@ -98,8 +99,9 @@ export default {
       work: {
         eyebrow: 'Selected work',
         title: 'Products we designed and built',
-        intro: 'Two flagship products, described by what they do today.',
+        intro: 'Our flagship platform and two more products, described by what they do today.',
         projects: [
+          { key: 'tinado', badge: 'Flagship project', sector: 'Institutional learning platform', name: 'TINADO Academy', text: 'An industry intelligence, skills and readiness platform for logistics and international trade: institutional training, assessments, AI-assisted course and video production, and reporting, under role-based governance.', link: { page: 'work', hash: 'tinado' }, linkLabel: 'Read the case study' },
           { key: 'radiora', sector: 'Healthcare AI', name: 'Radiora Medical', text: 'AI-assisted radiology reporting: dictation is structured into a draft report that the radiologist reviews, validates and signs.', link: { page: 'work', hash: 'radiora' }, linkLabel: 'Read the case study' },
           { key: 'edusen', sector: 'Education SaaS', name: 'ScolaTech (formerly EduSen)', text: 'School management for private schools in Senegal: student records, attendance, tuition and report cards in one platform.', link: { page: 'work', hash: 'edusen' }, linkLabel: 'Read the case study' },
         ],
@@ -269,11 +271,11 @@ export default {
 
     work: {
       title: 'Our work — software and AI case studies | Teranga Technologies',
-      description: 'Software we designed and built: Radiora Medical, AI-assisted radiology reporting, and ScolaTech (formerly EduSen), school management SaaS for Senegal.',
+      description: 'Software we designed and built: TINADO Academy, a skills and readiness platform; Radiora Medical, AI radiology reporting; ScolaTech, school management.',
       hero: {
         eyebrow: 'Our work',
         title: 'Products we designed and built',
-        lead: 'Two flagship case studies and three more products, described by what they actually do. We share current figures on a discovery call until measured results are published.',
+        lead: 'Three case studies and three more products, described by what they actually do. We share current figures on a discovery call until measured results are published.',
       },
       labels: {
         context: 'Context',
@@ -284,6 +286,34 @@ export default {
         discuss: 'Discuss a similar project',
       },
       cases: [
+        {
+          key: 'tinado', id: 'tinado', service: 'saas',
+          badge: 'Flagship project',
+          sector: 'Institutional learning · Logistics and international trade',
+          name: 'TINADO Academy',
+          summary: 'An industry intelligence, skills and readiness platform for logistics and international trade: more than a learning management system. Designed, built and published by Teranga Technologies.',
+          context: 'In logistics, maritime transport and international trade, training institutions and employers need to know more than who finished a course: which skills people hold, and how ready they are for the job.',
+          problem: 'A conventional learning management system records enrolments and completions. It does not connect courses to a skills framework, show how prepared each learner is, or give an institution the role separation and traceability it needs to run training under its own governance.',
+          solution: [
+            'Institutional learning management: training programmes made of courses, modules and lessons (text, video, PDF), accounts opened by invitation only, and progress tracked lesson by lesson',
+            'Course and assessment administration: quizzes and final exams with pass marks, attempt limits and automatic grading; a learner preview and controlled publication',
+            'AI Studio: course, quiz and exam drafts generated from reference documents, with citations to the source pages and unsupported statements flagged for the reviewer, and lessons turned into narrated videos in French',
+            'Skills and readiness: a skills framework linked to courses, a skills profile for each learner and a readiness view per training programme, computed from recorded results as an indicator, not a qualification',
+            'Completion attestations as PDF, which anyone can verify online by code or QR code without seeing personal data',
+            'Analytics and reporting: dashboards by role, results by course and aggregated reports that hide groups of fewer than five people',
+          ],
+          decisionsTitle: 'Access and governance',
+          decisions: [
+            'Separate roles for administration, training management, course authoring, attestation issuing, instruction, audit and learning, checked by the server and by the database itself',
+            'Incompatible role combinations are refused: an auditor holds no other role, and a course author cannot issue attestations',
+            'A hash-chained audit journal that can be verified and holds no address, password or code',
+            'Data and files hosted in the European Union (Paris region)',
+            'Every release passes automated checks, then acceptance testing, before it goes live',
+          ],
+          safeguardTitle: 'Human validation of AI content',
+          safeguard: 'AI output is always a draft. A person reviews each item against its cited sources and approves or rejects it; the platform records who decided, with the reason when an item was flagged, and nothing is published without that decision. Learner data is never sent to the AI.',
+          results: 'In production since December 2026 at tinado-academy.com, with access by invitation only; AI Studio is activated by Teranga Technologies on request. The courses published today are demonstration content written by Teranga Technologies, and attestations confirm course completion: they are not official credentials. Quantitative outcomes are not yet published.',
+        },
         {
           key: 'radiora', id: 'radiora', service: 'ai',
           sector: 'Healthcare AI · Senegal and West Africa',

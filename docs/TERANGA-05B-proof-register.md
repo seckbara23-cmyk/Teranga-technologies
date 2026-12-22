@@ -2,7 +2,7 @@
 
 Audience: the owner, and anyone editing the website's copy. Every material marketing claim on teranga-tech.com, with its evidence and status.
 
-Verification date: **2026-10-23**, from public pages, public repositories and the owner's Vercel project records read on that day, unless noted. Update this register whenever a claim is added or changed. `tests/site.test.js` checks that every product linked on the Work page appears here and that the ScolaTech lineage is recorded.
+Verification date: **2026-10-23**, from public pages, public repositories and the owner's Vercel project records read on that day, unless noted. The TINADO Academy entries (§4 and §4.2) were verified on **2026-12-22**. Update this register whenever a claim is added or changed. `tests/site.test.js` checks that every product linked on the Work page appears here and that the ScolaTech lineage is recorded.
 
 **Status legend:**
 - **Verified**: evidence seen on the date above.
@@ -58,6 +58,7 @@ These decisions don't approve anything else in this register. Every other "Owner
 
 | Project | Relationship | Public access (2026-10-23) | Credit and build evidence | Claims on the site | Status |
 |---|---|---|---|---|---|
+| **TINADO Academy** — https://www.tinado-academy.com | **Teranga's own product**: the public site says "Logiciel propriétaire développé et édité par Teranga Technologies" | Live public pages (home, catalogue, about, privacy, sign-in); the application is behind sign-in; accounts by invitation only; every public page carries `noindex` | Every public page: "TINADO Academy — Plateforme développée et éditée par Teranga Technologies", with a link to teranga-tech.com, and "© 2026 Teranga Technologies". Build evidence: the product's private repository and release records, read on 2026-12-22 | See §4.2, claim by claim | Built, owned and published by Teranga: verified. **No institution is named** on the site, and none may be added without that institution's written agreement. Open owner decisions: §4.2 |
 | **Radiora Medical** — https://radiora.vercel.app | Not documented (Teranga's own product, or built for the separate "Radiora Medical" brand?) | Live: marketing and app pages; "30 jours d'essai · sans carte bancaire" | Footer: "Conçu par Teranga Tech", "© 2026 Radiora Medical". Public repo `seckbara23-cmyk/Radiora` ("AI Radiology assistant"); deployed from the owner's Vercel team (project `radiora`) | All features verified on the live product: dictation from computer, phone or audio; AI structuring into Indication / Technique / Résultats / Conclusion; editing; templates; "Relire et signer"; "Isolation des données par établissement"; "Historique d'audit"; "L'IA ne pose pas de diagnostic, ne valide et ne signe jamais". "A live product with a public 30-day free trial" | Built by Teranga: verified. **Owner decision (open):** ownership and marketing relationship of the Radiora Medical brand. Outcomes: none published |
 | **ScolaTech (formerly EduSen)** — https://scolatech.app | Product operated by the owner (its repository includes "internal billing of schools for their EduSen subscription"): a SaaS product, **not a client engagement** | Live marketing page; app behind sign-in; "Rejoignez les premiers établissements sénégalais" (early adoption); some modules "Bientôt" | No public credit on the product. Public repo `seckbara23-cmyk/Senegal-School-Management-System`; owner's Vercel project `senegal-school-management-system`, which serves both `scolatech.app` and the former URL | Features match the live page: "Isolation stricte des données entre établissements, authentification robuste et journalisation de chaque accès"; early adoption; no outcomes published | **Lineage verified** (§4.1). Named per D1. Legal ownership of the brand: not documented |
 | **XP Client Academy** — https://www.xpclient-academy.com | **Client project**: "© 2025 XP Client Consulting" | Live public site | "Plateforme conçue par Teranga Technologies" | "Designed and built for XP Client Consulting": courses, quizzes, certificates, training for individuals and companies (verified on the site) | **Owner-approved (D2):** permission to name and display. Teranga = design and build partner; the brand and business belong to XP Client Consulting. No outcomes, testimonials or figures claimed |
@@ -84,7 +85,37 @@ The question: is ScolaTech demonstrably the renamed or successor product of EduS
 
 **Kept for stability:** the internal key `edusen` (the URL fragment `/work#edusen`, the analytics `project` value, the legacy-link map). It isn't visible text, and changing it would break existing links and split analytics history.
 
+### 4.2 TINADO Academy — claims and evidence (2026-12-22)
+
+Sources: the product's public pages, read on 2026-12-22; and its private repository on the same day (capability statement, operating guides, interface texts, release records). No partner, client or institution appears in any claim.
+
+| Claim on the Work or Home page | Evidence | Status |
+|---|---|---|
+| "Industry intelligence, skills and readiness platform … more than a learning management system" | The product's positioning since its first design record; the public site's own description reads "Compétences et préparation professionnelle pour la logistique et le commerce international" | **Owner-provided positioning** (mission brief of 2026-12-22). The site claims no feature built on real industry cases |
+| "Designed, built and published by Teranga Technologies" | Public footer and About page of the product | Verified |
+| Training programmes, courses, modules, lessons (text, video, PDF); invitation-only accounts; progress lesson by lesson | Capability statement; public pages ("Accès sur invitation. Aucune inscription libre.") | Verified |
+| Quizzes and final exams with pass marks, attempt limits, automatic grading; learner preview; controlled publication | Capability statement; training-manager guide | Verified |
+| AI Studio: course, quiz and exam drafts from reference documents, with citations to source pages and unsupported statements flagged; lessons turned into narrated videos in French; "activated by Teranga Technologies on request" | AI Studio operating guide and interface texts (alerts such as "Affirmation factuelle sans source"); real-provider run of 3 December 2026; exercised in Production on 7 December 2026, with findings fixed afterwards | Built: verified in the records. The site does not say every statement is sourced, because the records show some are flagged. **Owner to confirm** its Production state on the release day (T3) |
+| Skills framework linked to courses; skills profile; readiness view per programme, computed from recorded results | Interface texts ("Mes compétences", "Ma préparation", "Référentiel de compétences") | Verified as built. The product itself states that readiness is a rule-based indicator, not a qualification: the site says the same |
+| Completion attestations as PDF, verifiable online by code or QR code without personal data | Capability statement | Verified. The site says they "are not official credentials", as the product does |
+| Dashboards by role, results by course, aggregated reports hiding groups under five | Capability statement | Verified |
+| Separate roles checked by the server and the database; incompatible combinations refused (auditor with any other role; course author with attestation issuer) | Capability statement; governance record | Verified. The site does not say that administrator and training manager are always separate: since December 2026 one designated owner account combines them |
+| Hash-chained, verifiable audit journal without address, password or code | Capability statement | Verified |
+| Data and files hosted in the European Union (Paris region) | The product's public privacy page | Verified |
+| Releases pass automated checks, then acceptance testing | Release records | Verified |
+| AI output is a draft; a person approves or rejects each item; the platform records who, and a reason is required for flagged items; learner data is never sent to the AI | AI Studio operating guide and demonstration notes | Verified |
+| "In production since December 2026 … access by invitation only … demonstration content written by Teranga Technologies" | V1 release record (2 December 2026); public catalogue, which labels its content as demonstration content | Verified |
+
+What the site deliberately does not say about TINADO Academy: no partner, client or institution; no learner, course or organisation counts; no outcome; no official recognition of attestations; no claim about real industry cases.
+
+**Owner decisions (open):**
+- **T1 — Screenshot.** `assets/portfolio/tinado-academy.*` is a capture of the product's public home page, taken on 2026-12-22. Approve it, or supply another.
+- **T2 — Link.** The Work page links to the product, whose pages are `noindex`. Confirm the link, or ask for the case study without it.
+- **T3 — AI Studio.** Confirm its Production state on the release day (row above).
+- **T4 — Institutions.** Naming any partner or prospective partner needs that organisation's written agreement first.
+
 **Screenshots:**
+- TINADO Academy: capture of its public home page, 2026-12-22 (`assets/portfolio/tinado-academy.*`); owner decision T1.
 - ScolaTech: replaced on 2026-10-23 with a capture of its public home page (`assets/portfolio/scolatech.*`).
 - XP Client Academy: covered by D2.
 - Radiora, SunuPermis, CHMS: authorisation not documented (owner decisions above).
@@ -95,7 +126,7 @@ What the site deliberately does not claim:
 - no revenue or time-saved figures;
 - no certifications or regulatory status (e.g. medical-device status for Radiora).
 
-The Work page says "Quantitative outcomes are not yet published" for both case studies.
+The Work page says "Quantitative outcomes are not yet published" for every case study.
 
 ## 5. AI Engineering labels
 

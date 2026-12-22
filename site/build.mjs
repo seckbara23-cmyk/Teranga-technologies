@@ -24,7 +24,7 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const CONTENT = { en, fr: frenchTypography(fr) };
 
 // Bump when page content changes meaningfully (kept fixed so the output is reproducible).
-const LASTMOD = '2026-12-17';
+const LASTMOD = '2026-12-22';
 
 /** Cache-busting version from the file's content, line endings normalised (Windows checkouts use CRLF). */
 function version(file) {
